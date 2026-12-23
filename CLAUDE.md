@@ -1,71 +1,71 @@
-# Bizzcut · instrucciones para Claude
+# Bizzcut · instructions pour Claude
 
-Bizzcut es el kit de edición de reels de Bizzgrowth. Los reels son verticales (1080×1920, 30 fps) y se hacen a partir de **tomas en crudo**. Dayanne narra y graba; tú preparas el corte, los subtítulos, las escenas de gráficos, el armado y la revisión.
+Bizzcut est le kit de montage de reels de Bizzgrowth. Les reels sont verticaux (1080×1920, 30 fps) et faits à partir de **prises brutes**. Dayanne raconte et filme; toi, tu prépares le montage, les sous-titres, les scènes graphiques, l'assemblage et la révision.
 
-Cada look es un **estilo** con su ficha en `docs/estilos/<nombre>.md` (y su código en `kit/estilos/<nombre>/` cuando lo tiene). Hay seis:
-- **caso-cliente** (violeta): reels de casos de clientes.
-- **producto-promo** (16:9): videos de producto que venden software (ejemplos en `proyectos/producto-*/`).
-- **tutorial-repo** (16:9): tutoriales de instalar, usar y adaptar un repo.
-- **reel-promo** (9:16): reel promocional **con Dayanne** a cámara.
-- **promo-animada** (9:16): promo animada de un producto, **sin personas**.
-- **objeto-3d**: imágenes 9:16 de producto, **sin personas** (kit en `kit/estilos/objeto-3d/`).
+Chaque look est un **style** avec sa fiche dans `docs/estilos/<nom>.md` (et son code dans `kit/estilos/<nom>/` quand il en a un). Il y en a six :
+- **caso-cliente** (violet) : reels de cas clients.
+- **producto-promo** (16:9) : vidéos de produit qui vendent du logiciel (exemples dans `proyectos/producto-*/`).
+- **tutorial-repo** (16:9) : tutoriels pour installer, utiliser et adapter un dépôt.
+- **reel-promo** (9:16) : reel promotionnel **avec Dayanne** à la caméra.
+- **promo-animada** (9:16) : promo animée d'un produit, **sans personnes**.
+- **objeto-3d** : images 9:16 de produit, **sans personnes** (kit dans `kit/estilos/objeto-3d/`).
 
-**Primero ubica el pedido en UN estilo y lee solo esa ficha. No mezcles reglas entre estilos.** Si el pedido cabe en dos (por ejemplo, «una promo de BizzCut»: imagen, promo animada o reel con Dayanne), haz una sola pregunta corta. Si no cabe en ninguno, pregunta si se arma uno nuevo (ver "Agregar un estilo" en el README). No fuerces caso-cliente en todo.
+**Repère d'abord la demande dans UN style et lis seulement cette fiche. Ne mélange pas les règles entre les styles.** Si la demande rentre dans deux (par exemple, « une promo de BizzCut » : image, promo animée ou reel avec Dayanne), pose une seule question courte. Si elle ne rentre dans aucun, demande si on en construit un nouveau (voir « Ajouter un style » dans le README). Ne force pas caso-cliente partout.
 
-## Qué más hay en el repo
-- `challenge/`: el AI Challenge completo, con su kit, sus skills y sus agentes en `challenge/.claude/`. Sus videos de clase usan el estilo **challenge** (paleta crema), y ese estilo no se usa fuera de las clases.
-- `laboratorio/`: código propio de OpusVideos (engine-film y otros), como fuente de ideas.
-- `../reel-studio`: el editor, que se instala con `./instalar.sh`.
+## Ce qu'il y a d'autre dans le dépôt
+- `challenge/` : l'AI Challenge au complet, avec son kit, ses skills et ses agents dans `challenge/.claude/`. Ses vidéos de cours utilisent le style **challenge** (palette crème), et ce style ne s'utilise pas en dehors des cours.
+- `laboratorio/` : code propre à OpusVideos (engine-film et autres), comme source d'idées.
+- `../reel-studio` : l'éditeur, qui s'installe avec `./instalar.sh`.
 
-## Antes de empezar un reel
-1. Lee `docs/01-flujo.md` (el flujo completo, igual para todos los estilos) y la ficha del estilo elegido (`docs/estilos/<estilo>.md`).
-2. Mira el ejemplo del estilo: para caso-cliente, `proyectos/fede/`. Es el estándar aprobado: subtítulos (`capa_subs.html`) y tres escenas.
-3. Si el entorno no está instalado (falta `.venv/` o `kit/herramientas/node_modules/`), corre `./instalar.sh`.
+## Avant de commencer un reel
+1. Lis `docs/01-flujo.md` (le flux complet, pareil pour tous les styles) et la fiche du style choisi (`docs/estilos/<style>.md`).
+2. Regarde l'exemple du style : pour caso-cliente, `proyectos/fede/`. C'est l'étalon approuvé : sous-titres (`capa_subs.html`) et trois scènes.
+3. Si l'environnement n'est pas installé (il manque `.venv/` ou `kit/herramientas/node_modules/`), lance `./instalar.sh`.
 
-## Cuando llega mucho material
-Lo normal: decenas de tomas, repeticiones, arranques falsos y silencios. Al principio no tiene sentido, y es normal.
-1. `inventario.py` sobre la carpeta (`material/<sesión>/`). Transcribe una vez y queda en caché.
-2. Lee el `_inventario/inventario.md` completo y mira `tomas.jpg`.
-3. Arma el **mapa del material**: qué temas o reels hay, qué frases dicen cada cosa, qué versión usar de las repetidas (★ es la última completa, pero escucha si dudas) y qué tomas son B-roll.
-4. Muéstraselo a Dayanne antes de cortar.
-5. Corta por frases (`"frases": [...]` en `montaje.json`). Las voces en off y las pantallas se cubren con `"cubrir"`. Antes de quitar un silencio marcado ▲, mira su foto: puede ser un gesto o algo que está mostrando.
-6. Verifica: `transcribir.py` sobre el corte avisa si se comió o se coló alguna palabra.
+## Quand il arrive beaucoup de matériel
+C'est normal : des dizaines de prises, des répétitions, des faux départs et des silences. Au début ça n'a pas de sens, et c'est normal.
+1. `inventario.py` sur le dossier (`material/<session>/`). Transcrit une seule fois et reste en cache.
+2. Lis `_inventario/inventario.md` au complet et regarde `tomas.jpg`.
+3. Construis la **carte du matériel** : quels sujets ou reels il y a, quelles phrases disent chaque chose, quelle version utiliser parmi les répétées (★ est la dernière complète, mais écoute si tu doutes) et quelles prises sont du B-roll.
+4. Montre-la à Dayanne avant de couper.
+5. Coupe par phrases (`"frases": [...]` dans `montaje.json`). Les voix hors champ et les écrans se couvrent avec `"cubrir"`. Avant d'enlever un silence marqué ▲, regarde sa photo : ça peut être un geste ou quelque chose qu'on montre.
+6. Vérifie : `transcribir.py` sur le montage avertit si un mot a été mangé ou ajouté.
 
-## Reglas que no se rompen
-- **Corte seco por defecto.** Los saltos dentro del mismo plano se tapan con punch-in, que es automático. Destellos: 1 o 2 por reel como máximo.
-- **El audio del B-roll no se usa nunca.**
-- **Zona segura de Reels/TikTok:** nada importante por encima de 270 px, por debajo de 1440 px ni a la derecha de 940 px. Subtítulos de cámara: tamaño y posición **fijos** abajo (`abajo: 1420`, `claveMax: 130`), sin medir la cara. Insignias fijas arriba (`y: 0.22`). Se revisa con `revisar.py --zonas`.
-- **Solo tomas en crudo.** Nunca uses como base un video ya editado, porque sus subtítulos quemados quedarían duplicados con los nuestros. Nunca tapes ni borres textos quemados con desenfoques, parches o rellenos. Si solo hay un video editado, avisa y pide las tomas originales.
-- **Datos reales del caso.** Nombres, mensajes, horas, canales y cifras salen del cliente. Si faltan, se preguntan; no se inventan.
-- **Nada oscuro por defecto.** Las paletas oscuras ya fueron rechazadas: fondos claros o de color vivo, como el violeta del estilo caso-cliente.
-- **Vertical pensado para vertical.** Nada de recortar un diseño horizontal: cada escena se compone para 1080×1920.
-- **Español real**, como se habla. Los términos que se dicen en inglés (dashboard, lead) quedan en inglés.
-- **Animación determinista.** Todo va en la línea de tiempo GSAP pausada:
-  - nada de `tl.call`, `onUpdate`, `setTimeout`, `@keyframes`, `transition` ni `Math.random`;
-  - los cambios de estado se hacen con `tl.set` y tweens.
-- **Sin desbordes.** Cumple las reglas de `docs/03-escenas.md`: flex para el texto variable, ancho del texto más largo, `nowrap` + `ellipsis`, escritura letra por letra con el texto completo invisible desde el inicio.
-- **Una sola franja de subtítulos** en las escenas (`y: 0.15`, `modo: "tenue"`). En los tramos con escena, los bloques se sacan de `capa_subs.html`.
-- **Revisión con fotos.** Usa `render.js --fotos` y `revisar.py`. No abras videos en un reproductor para revisarlos. Revisa antes de decir que algo está listo y di qué revisaste.
-- **No sobrescribas** un `salida/final.mp4` que Dayanne ya tenga o haya publicado: guarda la versión nueva con otro nombre (`final_v2.mp4`).
+## Règles qu'on ne brise pas
+- **Coupe sèche par défaut.** Les sauts dans le même plan se couvrent avec un punch-in, qui est automatique. Flashs : 1 ou 2 par reel maximum.
+- **L'audio du B-roll ne s'utilise jamais.**
+- **Zone sécuritaire de Reels/TikTok :** rien d'important au-dessus de 270 px, en dessous de 1440 px ni à droite de 940 px. Sous-titres de caméra : taille et position **fixes** en bas (`abajo: 1420`, `claveMax: 130`), sans mesurer le visage. Insignes fixes en haut (`y: 0.22`). Ça se vérifie avec `revisar.py --zonas`.
+- **Seulement des prises brutes.** N'utilise jamais comme base une vidéo déjà montée, parce que ses sous-titres incrustés feraient doublon avec les nôtres. Ne couvre ni n'efface jamais de textes incrustés avec des flous, des correctifs ou des remplissages. S'il n'y a qu'une vidéo montée, avertis et demande les prises originales.
+- **Données réelles du cas.** Noms, messages, heures, canaux et chiffres viennent du client. S'ils manquent, on les demande; on ne les invente pas.
+- **Rien de sombre par défaut.** Les palettes sombres ont déjà été rejetées : des fonds clairs ou de couleur vive, comme le violet du style caso-cliente.
+- **Vertical pensé pour le vertical.** On ne recadre jamais un design horizontal : chaque scène se compose pour 1080×1920.
+- **Français québécois réel**, tel qu'on le parle. Les termes qui se disent en anglais (dashboard, lead) restent en anglais.
+- **Animation déterministe.** Tout va dans la ligne de temps GSAP en pause :
+  - rien de `tl.call`, `onUpdate`, `setTimeout`, `@keyframes`, `transition` ni `Math.random`;
+  - les changements d'état se font avec `tl.set` et des tweens.
+- **Sans débordements.** Respecte les règles de `docs/03-escenas.md` : flex pour le texte variable, largeur du texte le plus long, `nowrap` + `ellipsis`, écriture lettre par lettre avec le texte complet invisible dès le début.
+- **Une seule bande de sous-titres** dans les scènes (`y: 0.15`, `modo: "tenue"`). Dans les segments avec scène, les blocs sortent de `capa_subs.html`.
+- **Révision avec des photos.** Utilise `render.js --fotos` et `revisar.py`. N'ouvre pas de vidéos dans un lecteur pour les réviser. Révise avant de dire que quelque chose est prêt et dis ce que tu as révisé.
+- **N'écrase pas** un `salida/final.mp4` que Dayanne a déjà ou a publié : sauvegarde la nouvelle version sous un autre nom (`final_v2.mp4`).
 
-## Comandos (desde la raíz del repo; Python con `source .venv/bin/activate`)
-| Para | Comando |
+## Commandes (depuis la racine du dépôt; Python avec `source .venv/bin/activate`)
+| Pour | Commande |
 |---|---|
-| Inventario de muchas tomas (primer paso) | `python kit/herramientas/inventario.py material/<sesión>` |
-| Reel nuevo | `./nuevo_reel.sh <nombre>` |
-| Cortar (por frases, por segundos o el export de reel-studio) | `python kit/herramientas/armar.py proyectos/<r>/montaje.json --solo-corte` |
-| Transcribir el corte | `python kit/herramientas/transcribir.py proyectos/<r>/salida/corte.mp4 proyectos/<r>` |
-| Fotos de una composición | `node kit/herramientas/render.js proyectos/<r> <comp>.html - --fotos 1,4,8 --carpeta proyectos/<r>/salida/fotos` |
-| Capa de subtítulos | `node kit/herramientas/render.js proyectos/<r> capa_subs.html proyectos/<r>/salida/capa_subs.mov --alfa` |
-| Escena | `node kit/herramientas/render.js proyectos/<r> escena_x.html proyectos/<r>/salida/escena_x.mp4` |
-| Armar | `python kit/herramientas/armar.py proyectos/<r>/montaje.json [--rapido]` |
-| Revisar | `python kit/herramientas/revisar.py proyectos/<r>/salida/final.mp4 [--uniones t1,t2] [--en t --grande]` |
+| Inventaire de plusieurs prises (première étape) | `python kit/herramientas/inventario.py material/<session>` |
+| Nouveau reel | `./nuevo_reel.sh <nom>` |
+| Couper (par phrases, par secondes ou l'export de reel-studio) | `python kit/herramientas/armar.py proyectos/<r>/montaje.json --solo-corte` |
+| Transcrire le montage | `python kit/herramientas/transcribir.py proyectos/<r>/salida/corte.mp4 proyectos/<r>` |
+| Photos d'une composition | `node kit/herramientas/render.js proyectos/<r> <comp>.html - --fotos 1,4,8 --carpeta proyectos/<r>/salida/fotos` |
+| Couche de sous-titres | `node kit/herramientas/render.js proyectos/<r> capa_subs.html proyectos/<r>/salida/capa_subs.mov --alfa` |
+| Scène | `node kit/herramientas/render.js proyectos/<r> escena_x.html proyectos/<r>/salida/escena_x.mp4` |
+| Assembler | `python kit/herramientas/armar.py proyectos/<r>/montaje.json [--rapido]` |
+| Réviser | `python kit/herramientas/revisar.py proyectos/<r>/salida/final.mp4 [--uniones t1,t2] [--en t --grande]` |
 
 ## reel-studio
-Para cortar mucho material, punch-ins, transiciones, el recorte de la persona, música y máster, usa **reel-studio** (`../reel-studio`, por MCP). Ver `docs/05-reel-studio.md`. El estilo medido es `st_caso-cliente-violeta`. Se exporta **sin subtítulos**, porque los subtítulos los pone este kit.
+Pour couper beaucoup de matériel, les punch-ins, les transitions, le découpage de la personne, la musique et le mastering, utilise **reel-studio** (`../reel-studio`, par MCP). Voir `docs/05-reel-studio.md`. Le style mesuré est `st_caso-cliente-violeta`. Ça s'exporte **sans sous-titres**, parce que les sous-titres sont ajoutés par ce kit.
 
-## Dónde está cada cosa
-- `kit/estilos/caso-cliente/`: `caso.css` y `caso.js` (`CC.subtitulos`, `CC.insignia`, `CC.ICONOS`). API en `docs/02-subtitulos.md`.
-- `kit/herramientas/`: `render.js`, `armar.py`, `transcribir.py`, `revisar.py`.
-- `proyectos/_plantilla/`: `capa_subs.html`, `escena_plantilla.html` y `montaje.json`.
-- `referencia/`: mediciones del reel original (tokens, análisis, fotogramas). Son de consulta: no hay que editarlas.
+## Où se trouve chaque chose
+- `kit/estilos/caso-cliente/` : `caso.css` et `caso.js` (`CC.subtitulos`, `CC.insignia`, `CC.ICONOS`). API dans `docs/02-subtitulos.md`.
+- `kit/herramientas/` : `render.js`, `armar.py`, `transcribir.py`, `revisar.py`.
+- `proyectos/_plantilla/` : `capa_subs.html`, `escena_plantilla.html` et `montaje.json`.
+- `referencia/` : mesures du reel original (tokens, analyse, photogrammes). C'est pour consultation seulement : il ne faut pas les modifier.

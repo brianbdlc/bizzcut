@@ -1,27 +1,27 @@
-# Estilo promo-animada (promo de producto para redes, 9:16, sin personas)
+# Style promo-animada (promo de produit pour réseaux, 9:16, sans personnes)
 
-Es una promo corta y animada que vende un producto, por ejemplo un banco de sonidos o un avatar para la IA, con el producto como **objeto en movimiento**. Lleva cámara virtual, efectos de sonido y un CTA de comentario. No sale nadie a cámara. Es la versión en video de [objeto-3d](objeto-3d.md).
+C'est une promo courte et animée qui vend un produit, par exemple une banque de sons ou un avatar pour l'IA, avec le produit comme **objet en mouvement**. Elle porte une caméra virtuelle, des effets sonores et un CTA de commentaire. Personne ne passe devant la caméra. C'est la version vidéo de [objeto-3d](objeto-3d.md).
 
-**Ejemplos:**
-- `proyectos/promo-open-bot-avatar/`. La v2 (`promo_v2.html`, `salida/promo_v2_sfx.mp4`) reemplazó a la v1, que fue rechazada por plana.
-- `proyectos/promo-sonido-a|b|c/`. Son las tres versiones de **BizzSound**, la consola de pads, cada una con su producto entregado en `banco/`.
+**Exemples :**
+- `proyectos/promo-open-bot-avatar/`. La v2 (`promo_v2.html`, `salida/promo_v2_sfx.mp4`) a remplacé la v1, rejetée parce que plate.
+- `proyectos/promo-sonido-a|b|c/`. Ce sont les trois versions de **BizzSound**, la console de pads, chacune avec son produit livré dans `banco/`.
 
-## Reglas
-- **Nunca plano.** El rechazo de la v1 fue «muy plano, no vi creatividad, no vi cámara, movimiento». Lleva cámara virtual siempre: push-ins, whip pans, órbitas 3D, parallax por capas, transiciones que siguen un objeto, desenfoque de movimiento. Nada queda quieto.
-- **El producto es el protagonista,** como objeto físico o personaje en 3D: la consola de BizzSound, los muñecos peludos de Open Bot. Claude aparece en chico, como cursor o píldora «Claude».
-- **Una idea por toma,** con titular grande: «Claude edita.», «475 sonidos», «Lo escucha. Lo edita. Lo acomoda.».
-- **Sonido:**
-  - Solo efectos de editor de reels: whooshes suaves, reverse cálidos, clicks, pops, tape stop y foley. Nada cinematográfico ni futurista, y que no se repita el mismo tipo.
-  - Sin cama de ambiente.
-  - **Sin música**: la pone el usuario. Si la pide, es un interlude corto donde está el beat (build up, drop, remate al final), nunca de principio a fin.
-- **Voz:** por defecto ninguna. No se propone. Si la pide, voces de ElevenLabs naturales y cálidas, «no seco, no robot».
-- **CTA:**
-  - «Comenta PALABRA y te lo enviamos por DM» (ejemplos: «Comenta "AVATAR"», «Comenta SOUND»).
-  - **Nunca una URL en pantalla**, porque anula el comentario.
-  - Nunca «te lo mostramos».
-  - Precios, si hay, solo en USD.
-- **Se entrega el producto completo** junto con el video: carpeta propia con subcarpetas por caso de uso, archivos limpios, LEEME y catálogo. «¿Qué vendo, un video sin material?»
-- **Entrega:** el video con SFX y la versión muda.
+## Règles
+- **Jamais plat.** Le rejet de la v1 était « trop plat, je n'ai pas vu de créativité, je n'ai pas vu de caméra, de mouvement ». Toujours une caméra virtuelle : push-ins, whip pans, orbites 3D, parallax par couches, transitions qui suivent un objet, flou de mouvement. Rien ne reste immobile.
+- **Le produit est le protagoniste,** comme objet physique ou personnage en 3D : la console de BizzSound, les peluches d'Open Bot. Claude apparaît en discret, comme curseur ou pastille « Claude ».
+- **Une idée par plan,** avec un grand titre : « Claude monte. », « 475 sons », « Il l'écoute. Il le monte. Il l'ajuste. ».
+- **Son :**
+  - Seulement des effets d'éditeur de reels : whooshes doux, reverse chaleureux, clics, pops, tape stop et foley. Rien de cinématographique ni futuriste, et pas de répétition du même type.
+  - Pas de lit d'ambiance.
+  - **Pas de musique :** c'est l'utilisateur qui l'ajoute. Si on la demande, c'est un interlude court où se trouve le beat (montée, drop, finale), jamais du début à la fin.
+- **Voix :** par défaut, aucune. Ne pas la proposer. Si on la demande, des voix d'ElevenLabs naturelles et chaleureuses, « pas sèches, pas robotiques ».
+- **CTA :**
+  - « Commente MOT et on te l'envoie en DM » (exemples : « Commente "AVATAR" », « Commente SOUND »).
+  - **Jamais d'URL à l'écran**, parce que ça annule le commentaire.
+  - Jamais « on te le montre ».
+  - Les prix, s'il y en a, seulement en USD.
+- **Le produit complet se livre** avec la vidéo : dossier propre avec sous-dossiers par cas d'usage, fichiers nettoyés, LISEZMOI et catalogue. « Je vends quoi, une vidéo sans matériel? »
+- **Livraison :** la vidéo avec SFX et la version muette.
 
-## Si se hacen varias versiones en paralelo
-Se fijan solo el objetivo, el público y las restricciones técnicas. Paleta, referencia y lista de escenas quedan libres. Cada agente ve las versiones anteriores para no repetirlas y propone su concepto antes de construir.
+## Si on fait plusieurs versions en parallèle
+On fixe seulement l'objectif, le public et les contraintes techniques. Palette, référence et liste des scènes restent libres. Chaque agent regarde les versions précédentes pour ne pas les répéter et propose son concept avant de construire.

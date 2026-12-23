@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="fr"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../../kit/estilos/caso-cliente/caso.css">
 <style>html,body{margin:0;background:transparent}#raiz{position:relative;width:1080px;height:1920px;overflow:hidden}</style>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <script src="../../kit/estilos/caso-cliente/caso.js"></script>
 </head><body>
-<!-- data-duration = duración EXACTA del reel cortado (la imprime armar.py --solo-corte) -->
+<!-- data-duration = durée EXACTE du reel coupé (l'imprime armar.py --solo-corte) -->
 <div id="raiz" data-composition-id="capa-subs" data-width="1080" data-height="1920" data-duration="60"></div>
 <script>
-// Subtítulos de las partes de cámara y B-roll. Las escenas de gráficos traen los suyos (franja de arriba).
-// Tiempos en segundos DEL REEL CORTADO, sacados de palabras.json (transcribir.py). Guía: docs/02-subtitulos.md
+// Sous-titres des parties caméra et B-roll. Les scènes graphiques ont les leurs (bande du haut).
+// Temps en secondes DU REEL COUPÉ, sortis de palabras.json (transcribir.py). Guide : docs/02-subtitulos.md
 const R = (n, ws) => ({ nivel: n, palabras: ws });                // nivel: "relleno" | "clave" | "remate"
 const B = (t0, t1, lineas, extra = {}) => ({ t0, t1, lineas, ...extra });
-const INVITADO = { invitado: true };                              // cuando habla el cliente: primera línea en verde lima
+const INVITADO = { invitado: true };                              // quand le client parle : première ligne en vert lime
 const BLOQUES = [
-  // Pega aquí el contenido de bloques_borrador.js y corrígelo. Ejemplo:
-  B(0.00, 1.30, [R("relleno", [["Acompáñame", 0.0], ["a", 0.64]]), R("clave", [["automatizar", 0.78]])]),
-  B(1.30, 2.18, [R("relleno", [["un", 1.30]]), R("clave", [["consultorio", 1.62]])], { insignia: { icono: "diente", t: 1.66 } }),
+  // Colle ici le contenu de bloques_borrador.js et corrige-le. Exemple :
+  B(0.00, 1.30, [R("relleno", [["Viens", 0.0], ["avec", 0.64]]), R("clave", [["automatiser", 0.78]])]),
+  B(1.30, 2.18, [R("relleno", [["une", 1.30]]), R("clave", [["clinique", 1.62]])], { insignia: { icono: "diente", t: 1.66 } }),
 ];
 document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 100px "Tinos CC"')).then(() => {
   const tl = gsap.timeline({ paused: true });

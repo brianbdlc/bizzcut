@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
-<link rel="stylesheet" href="../../kit/estilos/caso-cliente/caso.css">
+<html lang="fr"><head><meta charset="utf-8">
 <style>
   @font-face { font-family: "Inter CC6"; font-weight: 600; src: url("../../kit/fuentes/inter-600.woff2") format("woff2"); }
   html, body { margin: 0; background: #000; }
   #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
-  /* tarjeta blanca sobre el violeta: el texto variable va en flujo normal (nunca posiciones absolutas fijas) */
+  /* carte blanche sur le violet : le texte variable va en flux normal (jamais de positions absolues fixes) */
   .tarjeta { position: absolute; left: 110px; width: 860px; border-radius: 34px; background: rgba(255,255,255,.96); box-sizing: border-box;
     padding: 30px 34px; font: 600 30px "Inter CC6", sans-serif; color: #2A0E4A; box-shadow: 0 30px 60px -24px rgba(40,6,90,.55); }
   .tarjeta b { display: block; font: 700 36px "Inter CC", sans-serif; margin-bottom: 8px; }
@@ -15,31 +14,31 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <script src="../../kit/estilos/caso-cliente/caso.js"></script>
 </head><body>
-<!-- Escena de gráficos: va ENCIMA del reel entre INICIO y INICIO + data-duration (montaje.json → "encima") -->
+<!-- Scène graphique : va PAR-DESSUS le reel entre INICIO et INICIO + data-duration (montaje.json → "encima") -->
 <div id="raiz" data-composition-id="escena-plantilla" data-width="1080" data-height="1920" data-duration="6">
   <div class="cc-escena"></div>
   <div class="cc-luz" id="luz" style="left:-500px;top:500px"></div>
-  <div class="tarjeta" id="t1" style="top:760px"><b>Laura M. · Instagram</b>¿Tienen cita el jueves?<br><span class="chip">✓ Cita agendada · Jue 10:00</span></div>
+  <div class="tarjeta" id="t1" style="top:760px"><b>Laura M. · Instagram</b>Avez-vous un rendez-vous jeudi?<br><span class="chip">✓ Rendez-vous pris · Jeu 10h00</span></div>
 </div>
 <script>
-const INICIO = 24.0;                       // segundo del REEL donde empieza esta escena
-const T = (t) => t - INICIO;               // así los tiempos se escriben igual que en palabras.json
+const INICIO = 24.0;                       // seconde du REEL où cette scène commence
+const T = (t) => t - INICIO;               // ainsi les temps s'écrivent comme dans palabras.json
 document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 100px "Tinos CC"')).then(() => {
   const tl = gsap.timeline({ paused: true });
   const raiz = document.getElementById("raiz");
-  // fondo vivo: la luz se mueve toda la escena (nunca más de 2,5 s sin un cambio visible)
+  // fond vivant : la lumière bouge toute la scène (jamais plus de 2,5 s sans changement visible)
   tl.fromTo("#luz", { x: 0, y: 0 }, { x: 260, y: -180, duration: 6, ease: "none" }, 0);
-  // la tarjeta entra cuando se nombra; el chip, cuando se dice "agendada". Estados con tl.set o tweens, NUNCA tl.call ni onUpdate
+  // la carte entre quand on la nomme; le chip, quand on dit "pris". États avec tl.set ou des tweens, JAMAIS tl.call ni onUpdate
   tl.fromTo("#t1", { autoAlpha: 0, y: 60, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, T(24.3));
   tl.fromTo("#t1 .chip", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, T(26.0));
-  // insignia suelta
+  // insigne isolée
   CC.insignia(tl, raiz, { icono: "whatsapp", x: 0.5, y: 0.62, t: T(27.0), t1: T(29.6), burbuja: "+99" });
-  // subtítulos en la franja de arriba, modo tenue (se ven al 35 % hasta que se dicen)
+  // sous-titres dans la bande du haut, mode estompé (visibles à 35 % jusqu'à ce qu'ils soient dits)
   const S = (t0, t1, lineas) => ({ t0: T(t0), t1: T(t1), y: 0.15, modo: "tenue", ancho: 0.5,
     lineas: lineas.map(([nivel, palabras]) => ({ nivel, palabras: palabras.map(([w, t]) => [w, T(t)]) })) });
   CC.subtitulos(tl, raiz, [
-    S(24.0, 26.0, [["relleno", [["Todo", 24.0], ["lo", 24.2], ["que", 24.3]]], ["clave", [["agenda", 24.6]]]]),
-    S(26.0, 30.0, [["relleno", [["sin", 26.0]]], ["clave", [["esperar", 26.3]]]]),
+    S(24.0, 26.0, [["relleno", [["Tout", 24.0], ["se", 24.2], ["gère", 24.3]]], ["clave", [["automatiquement", 24.6]]]]),
+    S(26.0, 30.0, [["relleno", [["sans", 26.0]]], ["clave", [["attendre", 26.3]]]]),
   ]);
   window.__timelines = window.__timelines || {};
   window.__timelines["escena-plantilla"] = tl;

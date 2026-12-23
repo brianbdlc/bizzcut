@@ -1,30 +1,30 @@
-# Estilo objeto-3d (imágenes 9:16 para redes)
+# Style objeto-3d (images 9:16 pour réseaux)
 
-Imágenes de producto para Instagram y TikTok (1080×1920). El producto aparece como un **objeto físico en 3D**, inclinado, con capas y sombras, y alrededor lleva un titular grande, tarjetas y stickers. El equipo lo aprobó el 2026-12-14 con las 3 piezas de BizzCut. Se ve como si lo hubiera hecho un modelo de imagen, pero es HTML y CSS, así que se edita y se vuelve a sacar en segundos. Viene de la misma familia que las promos de BizzSound y Open Bot Avatar.
+Images de produit pour Instagram et TikTok (1080×1920). Le produit apparaît comme un **objet physique en 3D**, incliné, avec des couches et des ombres, et autour il porte un grand titre, des cartes et des autocollants. L'équipe l'a approuvé le 2026-12-14 avec les 3 pièces de BizzCut. Ça a l'air d'avoir été fait par un modèle d'image, mais c'est du HTML et du CSS, donc ça se modifie et se ressort en secondes. Ça vient de la même famille que les promos de BizzSound et Open Bot Avatar.
 
-Las piezas aprobadas están en `proyectos/editor-imagenes-ig/salida/` (`bizzcut_ig_1_reel_en_minutos_amarillo`, `_2_tomas_a_reel_violeta`, `_3_tu_lo_pides_coral`) y el objeto solo en PNG transparente en `bizzcut_consola_pieza_amarilla.png`.
+Les pièces approuvées sont dans `proyectos/editor-imagenes-ig/salida/` (`bizzcut_ig_1_reel_en_minutos_amarillo`, `_2_tomas_a_reel_violeta`, `_3_tu_lo_pides_coral`) et l'objet seul en PNG transparent dans `bizzcut_consola_pieza_amarilla.png`.
 
-## Reglas (lo que se aprendió en 5 rondas)
-- **Nunca personas.** Ni Dayanne ni nadie: ni fotos, ni fotogramas de tomas, ni celulares con alguien adentro. Tampoco promos ya editadas como relleno.
-- **El protagonista es el producto, como objeto.** BizzCut es una consola de edición: pantalla con línea de tiempo (pistas VIDEO, TEXTO, FX y AUDIO, clips en degradé, palabras con una resaltada, silencios recortados en rojo rayado y el cabezal), LEDs, 4 perillas (CORTAR, SUBTÍTULOS, EFECTOS, RITMO) y 8 pads (CORTE, ZOOM, SUBS, FX, B-ROLL, SFX, MÚSICA, EXPORTAR), con 1 o 2 pads encendidos con brillo.
-- **Una idea por pieza, y que sea un beneficio concreto:** «Tu reel listo en minutos.», «De 14 tomas a 1 reel.», «Tú lo pides. BizzCut edita.». Va en Jakarta 800 de 136 a 150 px con tracking negativo, y la segunda línea en un bloque de color girado unos −2° o en el color de acento.
-- **Colores saturados, un fondo por pieza:** amarillo `#FFD60A` con consola negra y naranja `#FF7A1A`; violeta `#5B2BFF→#2A0E8F` con consola blanca y violeta `#6E3BFF`; coral `#FF7A3D→#F2295F` con consola crema y rosa `#F2295F`. El acento de la consola sale del fondo.
-- **Claude va en chico.** La píldora «✦ Funciona con Claude» arriba a la derecha, el cursor «Claude» sobre un control y tarjetas «TÚ A CLAUDE · <orden>», que son lo que la persona le pide.
-- **Capas alrededor del objeto:** de 1 a 3 tarjetas blancas giradas entre −4° y 6° con sombra larga (`0 24px 50px`), como «−38 s de silencios y errores», «112 efectos listos», «0:27 reel_final.mp4 · listo» o «9:16 Listo para Reels y TikTok». No más de 4 elementos sueltos.
-- **Abajo fijo:** el botón «Pruébalo hoy →» y «Reels · Clases / Tutoriales · Promos».
-- **El objeto puede salirse un poco del borde,** pero no se cortan textos ni controles importantes.
+## Règles (ce qu'on a appris en 5 rondes)
+- **Jamais de personnes.** Ni Dayanne ni personne d'autre : ni photos, ni photogrammes de prises, ni cellulaires avec quelqu'un dedans. Pas de promos déjà montées comme remplissage non plus.
+- **Le protagoniste est le produit, comme objet.** BizzCut est une console de montage : écran avec une ligne de temps (pistes VIDÉO, TEXTE, FX et AUDIO, clips en dégradé, mots avec un surligné, silences découpés en rouge rayé et la tête de lecture), DEL, 4 molettes (COUPER, SOUS-TITRES, EFFETS, RYTHME) et 8 pads (COUPE, ZOOM, SOUS-TITRES, FX, B-ROLL, SFX, MUSIQUE, EXPORTER), avec 1 ou 2 pads allumés avec de l'éclat.
+- **Une idée par pièce, et que ce soit un bénéfice concret :** « Ton reel prêt en minutes. », « De 14 prises à 1 reel. », « Tu le demandes. BizzCut monte. ». Ça va en Jakarta 800 de 136 à 150 px avec un tracking négatif, et la deuxième ligne dans un bloc de couleur tourné d'environ −2° ou dans la couleur d'accent.
+- **Couleurs saturées, un fond par pièce :** jaune `#FFD60A` avec console noire et orange `#FF7A1A`; violet `#5B2BFF→#2A0E8F` avec console blanche et violet `#6E3BFF`; corail `#FF7A3D→#F2295F` avec console crème et rose `#F2295F`. L'accent de la console sort du fond.
+- **Claude reste discret.** La pastille « ✦ Fonctionne avec Claude » en haut à droite, le curseur « Claude » sur un contrôle et des cartes « TOI À CLAUDE · <commande> », qui sont ce que la personne lui demande.
+- **Couches autour de l'objet :** de 1 à 3 cartes blanches tournées entre −4° et 6° avec ombre longue (`0 24px 50px`), comme « −38 s de silences et d'erreurs », « 112 effets prêts », « 0:27 reel_final.mp4 · prêt » ou « 9:16 Prêt pour Reels et TikTok ». Pas plus de 4 éléments isolés.
+- **En bas, fixe :** le bouton « Essaie-le aujourd'hui → » et « Reels · Cours / Tutoriels · Promos ».
+- **L'objet peut déborder un peu du cadre,** mais on ne coupe jamais de textes ni de contrôles importants.
 
-## Archivos (`kit/estilos/objeto-3d/`)
-- `disp.js`:
-  - `bizzcut(el, T)` arma la consola. `T` lleva x, y, escala, rx, rz, cuerpo, canto, pad, acento, pant, tinta, gris, lit, perilla, leds, sombra, estado, clips, grads, palabras y palabraOn.
-  - `cursorClaude(el, x, y, color)`.
-  - `orden(el, x, y, texto, color, rot)`.
-  - `h(tag, css, padre, html)`.
-- `base.css` (lienzo de 1080×1920, fuentes, grano) y `comun.js` (`logo()`, `onda()`, íconos `CHISPA` y `TIJERA`).
-- `ejemplos/f1.html`, `f2.html` y `f3.html`: las 3 piezas aprobadas. `ejemplos/solo1.html`: el objeto solo, sobre fondo transparente.
-- `render.sh`:
-  - `./render.sh ejemplos/f1.html salida/` saca un PNG de 2160×3840 y un JPG de 1080×1920;
-  - `./render.sh --solo ejemplos/solo1.html salida/ [sombra]` saca un PNG transparente recortado, con o sin sombra al piso.
+## Fichiers (`kit/estilos/objeto-3d/`)
+- `disp.js` :
+  - `bizzcut(el, T)` construit la console. `T` porte x, y, échelle, rx, rz, corps, tranche, pad, accent, écran, teinte, gris, éclairé, molette, del, sombra, état, clips, dégradés, mots et motAllumé.
+  - `cursorClaude(el, x, y, couleur)`.
+  - `commande(el, x, y, texte, couleur, rotation)`.
+  - `h(balise, css, parent, html)`.
+- `base.css` (canevas de 1080×1920, polices, grain) et `comun.js` (`logo()`, `onda()`, icônes `CHISPA` et `TIJERA`).
+- `ejemplos/f1.html`, `f2.html` et `f3.html` : les 3 pièces approuvées. `ejemplos/solo1.html` : l'objet seul, sur fond transparent.
+- `render.sh` :
+  - `./render.sh ejemplos/f1.html salida/` sort un PNG de 2160×3840 et un JPG de 1080×1920;
+  - `./render.sh --solo ejemplos/solo1.html salida/ [sombra]` sort un PNG transparent détouré, avec ou sans ombre au sol.
 
-## Para otro producto
-Copia una pieza de `ejemplos/`, cambia el titular, los textos de las tarjetas y la paleta. Si el producto no es un editor, arma su objeto en otra función, al lado de `bizzcut()`, con la misma receta: cuerpo con canto en capas (`translateZ`), tapa, pantalla con su contenido real, controles con `translateZ` y la vista `rotateX(46deg) rotateZ(-22deg)`. Revisa la vista previa y un recorte a resolución completa antes de entregar.
+## Pour un autre produit
+Copie une pièce de `ejemplos/`, change le titre, les textes des cartes et la palette. Si le produit n'est pas un éditeur, construis son objet dans une autre fonction, à côté de `bizzcut()`, avec la même recette : corps avec tranche en couches (`translateZ`), couvercle, écran avec son vrai contenu, contrôles avec `translateZ` et la vue `rotateX(46deg) rotateZ(-22deg)`. Vérifie l'aperçu et un extrait en pleine résolution avant de livrer.

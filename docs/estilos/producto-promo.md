@@ -1,35 +1,35 @@
-# Estilo producto-promo (video de producto, 16:9, corto)
+# Style producto-promo (vidéo de produit, 16:9, courte)
 
-Video de **75 a 100 s** que vende un producto de software como producto: qué es, para quién, qué problema resuelve y cómo se usa en el día a día, todo funcionando de verdad. Es una promo: cada bloque plantea algo del negocio y lo resuelve en pocas palabras, y no se queda explicando.
+Vidéo de **75 à 100 s** qui vend un produit logiciel comme produit : ce que c'est, pour qui, quel problème ça résout et comment ça s'utilise au quotidien, le tout fonctionnant pour vrai. C'est une promo : chaque bloc pose quelque chose du côté affaires et le résout en peu de mots, sans s'étendre en explications.
 
-Aprobado en diciembre de 2026 con los 4 productos de Bizzgrowth para Whop (ecommerce, estética, constructora, abogados). Los ejemplos completos están en `proyectos/producto-*/`, y la referencia más pulida es `producto-constructora/`.
+Approuvé en décembre 2026 avec les 4 produits de Bizzgrowth pour Whop (commerce en ligne, esthétique, construction, avocats). Les exemples complets sont dans `proyectos/producto-*/`, et la référence la plus soignée est `producto-constructora/`.
 
-## Arco (6 a 8 bloques, de 1 o 2 frases cada uno)
-1. **Gancho con el dolor del sector**, en segunda persona: «Si tienes una constructora, esto te pasa: …». Termina con «Bizzgrowth X es …», una frase que dice qué es.
-2. **El panel:** «Así funciona en <negocio de ejemplo>». El nombre del negocio sale de los datos demo del repo.
-3. **De 2 a 4 momentos clave del uso real.** Un cliente escribe por WhatsApp (iPhone junto al panel), el agente responde y el resultado aparece en el CRM en el mismo momento: cita, pedido, pago, etapa.
-4. **Lo que la IA no hace,** si aplica: pasa los temas médicos o legales a una persona. Da confianza.
-5. **Cierre:** el nombre del producto y su promesa en una línea. Nada de precio, curso, Whop ni «inscríbete».
+## Arc (6 à 8 blocs, de 1 ou 2 phrases chacun)
+1. **Accroche avec la douleur du secteur**, à la deuxième personne : « Si tu as une entreprise de construction, ça t'arrive : … ». Se termine par « Bizzgrowth X est… », une phrase qui dit ce que c'est.
+2. **Le panneau :** « Voici comment ça fonctionne chez <entreprise d'exemple> ». Le nom de l'entreprise sort des données de démo du dépôt.
+3. **De 2 à 4 moments clés de l'usage réel.** Un client écrit par WhatsApp (iPhone à côté du panneau), l'agent répond et le résultat apparaît dans le CRM au même moment : rendez-vous, commande, paiement, étape.
+4. **Ce que l'IA ne fait pas,** s'il y a lieu : elle transfère les sujets médicaux ou légaux à une personne. Ça donne confiance.
+5. **Conclusion :** le nom du produit et sa promesse en une ligne. Pas de prix, de cours, de Whop ni d'« inscris-toi ».
 
-El texto se escribe en español real, con los términos que se dicen en inglés en inglés (dashboard, lead, pipeline). Cada frase cae sobre lo que se ve en ese momento.
+Le texte s'écrit en français québécois réel, avec les termes qui se disent en anglais en anglais (dashboard, lead, pipeline). Chaque phrase tombe sur ce qu'on voit à ce moment-là.
 
-## Lo visual
-- **Pantalla:** Mac real a pantalla completa en Safari, con capturas reales del producto corriendo. Nunca cajas HTML genéricas.
-- **Apertura y cierre en el README del repo:** título y lema resaltados, scroll lento hasta la tabla «Qué resuelve» y un zoom suave al final. **Nunca la raíz del repo**: allí se ven la fila del commit, la ✕ roja de CI, «hace X minutos» y la cabecera de GitHub sin sesión.
-- **Zooms:** el borde izquierdo cae justo en el borde del menú lateral, o el zoom se reduce hasta que quepan el menú y el título. Arriba y abajo cortan en blanco. Nunca una palabra ni un título a medias. Si una vista no cabe, va sin zoom y se resalta lo importante.
-- **iPhone con WhatsApp:** tapa justo el menú lateral, sin asomar texto. Los chats usan los textos del propio repo (respuestas fijas, precios, horarios libres reales de la API).
-- **Datos:** ficticios y creíbles, y si el repo trae datos demo se usan esos. El repo **no se modifica**. Solo se llenan las vistas que vienen vacías.
-- **Sin estilo del AI Challenge:** nada de paleta crema, tarjetas ni pills.
+## Le visuel
+- **Écran :** vrai Mac en plein écran dans Safari, avec de vraies captures du produit en marche. Jamais de boîtes HTML génériques.
+- **Ouverture et fermeture dans le README du dépôt :** titre et slogan mis en évidence, défilement lent jusqu'au tableau « Ce que ça résout » et un zoom doux à la fin. **Jamais la racine du dépôt** : on y voit la ligne du commit, le ✕ rouge de CI, « il y a X minutes » et l'en-tête de GitHub sans session.
+- **Zooms :** le bord gauche tombe juste sur le bord du menu latéral, ou le zoom est réduit jusqu'à ce que le menu et le titre entrent. En haut et en bas, ça coupe en blanc. Jamais un mot ou un titre à moitié coupé. Si une vue n'entre pas, elle passe sans zoom et on met en évidence l'important.
+- **iPhone avec WhatsApp :** cache juste le menu latéral, sans laisser dépasser de texte. Les clavardages utilisent les textes du dépôt lui-même (réponses fixes, prix, horaires libres réels de l'API).
+- **Données :** fictives et crédibles, et si le dépôt a des données de démo, on les utilise. Le dépôt **ne se modifie pas**. On remplit seulement les vues qui arrivent vides.
+- **Sans le style de l'AI Challenge :** pas de palette crème, de cartes ni de pastilles.
 
-## Producción
-1. **Guion y storyboard:** el agente arma `guion.md` y el storyboard (una foto por frase). El coordinador los revisa con las reglas de arriba y los aprueba.
-2. **Render mudo con voz guía:** el video se renderiza **mudo**, con los tiempos de una voz guía de ElevenLabs. La voz es la de Dayanne, `AhekHjUBPLXe4SvccrQL`, modelo `eleven_multilingual_v2`, y no se entrega. Lleva 0,3 s de aire al inicio de cada bloque. Las escenas animan sobre las palabras (`w("palabra")` en `video/tiempos.json`).
-3. **Guiones al usuario:** se le pasan por bloques, un párrafo por bloque, con nombre `<producto>_NN`. El usuario genera la voz real en `~/Música/<producto>/NN.mp3`.
-4. **Encajar la voz real:** con `kit/herramientas/voz_real/`, ver su `LEEME.md`. Se transcribe, las animaciones se amarran a las palabras reales, se vuelven a renderizar solo las escenas que cambiaron y se une todo a −14 LUFS. La voz real suele ir entre un 10 y un 20 % más rápida que la guía, y el video se acorta.
-5. **Revisión antes de entregar:** hoja a 1 fps, fotogramas a resolución completa en las transiciones y en los clics, y que el cursor haga clic en la fila que muestra el diálogo.
-6. **Entrega:** `salida/<producto>.mp4` (H.264 nivel 4.0, BT.709, AAC), `hoja_1fps.jpg` y `miniatura_<producto>.png`. La versión muda queda en `respaldo_guia/`.
+## Production
+1. **Scénario et storyboard :** l'agent construit `guion.md` et le storyboard (une photo par phrase). Le coordinateur les révise avec les règles ci-dessus et les approuve.
+2. **Rendu muet avec voix guide :** la vidéo se rend **muette**, avec les temps d'une voix guide d'ElevenLabs. C'est la voix de Dayanne, `AhekHjUBPLXe4SvccrQL`, modèle `eleven_multilingual_v2`, et elle n'est pas livrée. Elle laisse 0,3 s d'air au début de chaque bloc. Les scènes s'animent sur les mots (`w("mot")` dans `video/tiempos.json`).
+3. **Scripts à l'utilisateur :** on les remet par blocs, un paragraphe par bloc, avec le nom `<produit>_NN`. L'utilisateur génère la vraie voix dans `~/Música/<produit>/NN.mp3`.
+4. **Caler la vraie voix :** avec `kit/herramientas/voz_real/`, voir son `LEEME.md`. On la transcrit, les animations se lient aux vrais mots, on rerend seulement les scènes qui ont changé et on assemble le tout à −14 LUFS. La vraie voix est souvent de 10 à 20 % plus rapide que la guide, et la vidéo raccourcit.
+5. **Révision avant de livrer :** planche à 1 fps, photogrammes en pleine résolution aux transitions et aux clics, et le curseur qui clique sur la ligne que le dialogue montre ensuite.
+6. **Livraison :** `salida/<produit>.mp4` (H.264 niveau 4.0, BT.709, AAC), `hoja_1fps.jpg` et `miniatura_<produit>.png`. La version muette reste dans `respaldo_guia/`.
 
-**Máquina (RX 560):**
-- `render.js --workers 1` bajo el lock de render. Ya reutiliza solo los fotogramas quietos: misma imagen, de 2 a 4 veces más rápido en las escenas de chat.
-- Un solo stack de docker a la vez bajo el lock de la app, y `docker compose down` al terminar.
-- Los procesos pesados van con `nice -n 15 ionice -c3`.
+**Machine (RX 560) :**
+- `render.js --workers 1` sous le verrou de rendu. Il réutilise déjà les photogrammes immobiles : même image, de 2 à 4 fois plus rapide dans les scènes de clavardage.
+- Une seule pile docker à la fois sous le verrou de l'appli, et `docker compose down` à la fin.
+- Les processus lourds passent avec `nice -n 15 ionice -c3`.

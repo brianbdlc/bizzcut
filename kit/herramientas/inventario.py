@@ -1,26 +1,26 @@
-"""Inventario de TOMAS EN CRUDO: qué dice cada toma, qué frases se repitieron y cuál conviene usar.
+"""Inventaire des PRISES BRUTES : ce que dit chaque prise, quelles phrases se répètent et laquelle utiliser.
 
-Es el primer paso cuando llegan muchas tomas y "nada tiene sentido todavía". Transcribe cada toma una sola vez (queda en
-caché: si se agregan tomas, solo transcribe las nuevas). Todo queda en <carpeta>/_inventario/:
-    inventario.md   resumen por toma + todas las frases con su id y tiempos + grupos de frases repetidas
-    frases.json     las mismas frases, para armar.py ("frases": ["A001#3", "A001#4"])
-    tomas.jpg       una miniatura por toma (encuadre: cámara, pantalla, B-roll…)
-    cache/          transcripciones por toma (no borrar: ahorra horas)
+C'est la première étape quand il arrive beaucoup de prises et que "rien n'a de sens encore". Transcrit chaque prise une
+seule fois (reste en cache : si on ajoute des prises, seules les nouvelles sont transcrites). Tout reste dans <dossier>/_inventario/ :
+    inventario.md   résumé par prise + toutes les phrases avec leur id et leurs temps + groupes de phrases répétées
+    frases.json     les mêmes phrases, pour armar.py ("frases": ["A001#3", "A001#4"])
+    tomas.jpg       une miniature par prise (cadrage : caméra, écran, B-roll…)
+    cache/          transcriptions par prise (ne pas supprimer : ça économise des heures)
 
-Uso (desde la raíz del repo, con el entorno activado):
+Usage (depuis la racine du dépôt, avec l'environnement activé) :
     python kit/herramientas/inventario.py material/2026-12-sesion-clinica
     python kit/herramientas/inventario.py proyectos/<reel>/tomas --modelo medium
 
-Marcas en inventario.md:
-    ★  frase recomendada de su grupo (la última toma completa: suele ser la buena)
-    ⟲  frase repetida en otra parte (ver su grupo G#)
-    ✂  arranque falso: empieza igual que la frase siguiente y se corta
-    ·· pausa larga antes de la frase (segundos)
+Marques dans inventario.md :
+    ★  phrase recommandée de son groupe (la dernière prise complète : habituellement la bonne)
+    ⟲  phrase répétée ailleurs (voir son groupe G#)
+    ✂  faux départ : commence comme la phrase suivante et s'arrête
+    ·· longue pause avant la phrase (secondes)
 
-Silencios: cada tramo sin voz de 0,8 s o más se mide con el MOVIMIENTO de la imagen. No todo silencio sobra:
-    ▲ con movimiento: muestra algo, escribe, señala, gesto, reacción, B-roll → probablemente intencional: mirar antes de cortar
-    · quieto: aire muerto, espera, arranque → normalmente se corta
-Para los de 1,2 s o más deja 3 fotogramas en silencios/<toma>_<segundo>.jpg, para mirar qué pasa.
+Silences : chaque passage sans voix de 0,8 s ou plus est mesuré par le MOUVEMENT de l'image. Pas tous les silences ne sont de trop :
+    ▲ avec mouvement : montre quelque chose, écrit, pointe, geste, réaction, B-roll → probablement intentionnel : regarder avant de couper
+    · immobile : temps mort, attente, faux départ → normalement ça se coupe
+Pour ceux de 1,2 s ou plus, laisse 3 photogrammes dans silencios/<prise>_<seconde>.jpg, pour voir ce qui se passe.
 """
 import argparse
 import difflib
@@ -63,21 +63,21 @@ def audio16k(f):
 
 
 def transcribir(modelo, audio):
-    segs, info = modelo.transcribe(audio, language="es", word_timestamps=True, beam_size=5, vad_filter=True,
+    segs, info = modelo.transcribe(audio, language="fr", word_timestamps=True, beam_size=5, vad_filter=True,
                                    vad_parameters={"min_silence_duration_ms": 400})
     return [{"p": w.word.strip(), "d": round(w.start, 2), "h": round(w.end, 2)} for s in segs for w in (s.words or [])]
 
 
 def norm(t):
     t = t.lower()
-    t = re.sub(r"[^\wáéíóúñü ]", " ", t)
+    t = re.sub(r"[^\wàâäéèêëïîôöùûüç ]", " ", t)
     return re.sub(r"\s+", " ", t).strip()
 
 
 def sanear(palabras):
-    """Whisper a veces estira una palabra corta hasta el inicio de la toma o hasta una pausa: se acota a lo razonable."""
+    """Whisper étire parfois un mot court jusqu'au début de la prise ou jusqu'à une pause : on le ramène à une durée raisonnable."""
     for w in palabras:
-        letras = len(re.sub(r"[^\wáéíóúñü]", "", w["p"]))
+        letras = len(re.sub(r"[^\wàâäéèêëïîôöùûüç]", "", w["p"]))
         maximo = 0.12 + 0.11 * letras
         if w["h"] - w["d"] > maximo + 0.5:
             w["d"] = round(w["h"] - maximo, 2)
@@ -85,7 +85,7 @@ def sanear(palabras):
 
 
 def movimiento(f, dur):
-    """Diferencia media entre fotogramas (0-255) a 5 fps, sobre una versión chica en gris: cuánto se mueve la imagen."""
+    """Différence moyenne entre photogrammes (0-255) à 5 fps, sur une petite version en gris : combien l'image bouge."""
     r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(f), "-vf", "fps=5,scale=64:114,format=gray",
                         "-f", "rawvideo", "-"], capture_output=True)
     x = np.frombuffer(r.stdout, dtype=np.uint8)
@@ -97,7 +97,7 @@ def movimiento(f, dur):
 
 
 def silencios_de(t, minimo=0.8):
-    """Tramos sin voz de la toma, con su movimiento medio."""
+    """Passages sans voix de la prise, avec leur mouvement moyen."""
     pal, dur, mov = t["palabras"], t["info"]["dur"], t.get("movimiento") or []
     cortes = [0.0] + [x for w in pal for x in (w["d"], w["h"])] + [dur]
     out = []
@@ -133,7 +133,7 @@ def frases_de(palabras, stem):
     for i, w in enumerate(palabras):
         actual.append(w)
         sig = palabras[i + 1] if i + 1 < len(palabras) else None
-        # una frase termina en punto / signo de pregunta o en un silencio largo: así se agrupan bien las repetidas
+        # une phrase se termine par un point / point d'interrogation ou un long silence : ça regroupe bien les répétitions
         if sig is None or sig["d"] - w["h"] > PAUSA_FRASE or re.search(r"[.?!…]$", w["p"]):
             out.append(actual)
             actual = []
@@ -147,7 +147,7 @@ def frases_de(palabras, stem):
 
 
 def agrupar(todas):
-    """Frases repetidas (en la misma toma o en otras): mismas palabras en ≥ 70 %."""
+    """Phrases répétées (dans la même prise ou dans d'autres) : mêmes mots à ≥ 70 %."""
     n = len(todas)
     padre = list(range(n))
 
@@ -164,7 +164,7 @@ def agrupar(todas):
             if len(toks[j]) < MIN_PAL_GRUPO or abs(len(toks[i]) - len(toks[j])) > max(len(toks[i]), len(toks[j])) * 0.6:
                 continue
             sm = difflib.SequenceMatcher(None, toks[i], toks[j], autojunk=False)
-            # una frase puede ser la versión cortada de la otra: se compara contra la más corta
+            # une phrase peut être la version coupée de l'autre : on compare par rapport à la plus courte
             iguales = sum(b.size for b in sm.get_matching_blocks())
             if iguales / min(len(toks[i]), len(toks[j])) >= 0.7 and iguales >= MIN_PAL_GRUPO:
                 padre[raiz(j)] = raiz(i)
@@ -178,7 +178,7 @@ def agrupar(todas):
         k += 1
         largo = max(len(toks[m]) for m in miembros)
         completas = [m for m in miembros if len(toks[m]) >= largo * 0.85]
-        mejor = max(completas, key=lambda m: (todas[m]["orden_toma"], todas[m]["d"]))   # la última completa
+        mejor = max(completas, key=lambda m: (todas[m]["orden_toma"], todas[m]["d"]))   # la dernière complète
         for m in miembros:
             todas[m]["grupo"] = f"G{k}"
             todas[m]["recomendada"] = m == mejor
@@ -223,22 +223,22 @@ def miniaturas(tomas, destino):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("carpeta", help="carpeta con las tomas en crudo")
-    ap.add_argument("--salida", help="dónde dejar el inventario (por defecto: <carpeta>/_inventario)")
-    ap.add_argument("--modelo", default="large-v3-turbo", help="modelo de Whisper (large-v3-turbo por defecto; medium o small son más rápidos)")
+    ap.add_argument("carpeta", help="dossier avec les prises brutes")
+    ap.add_argument("--salida", help="où laisser l'inventaire (par défaut : <dossier>/_inventario)")
+    ap.add_argument("--modelo", default="large-v3-turbo", help="modèle Whisper (large-v3-turbo par défaut ; medium ou small sont plus rapides)")
     a = ap.parse_args()
     carpeta = pathlib.Path(a.carpeta).resolve()
     sal = pathlib.Path(a.salida).resolve() if a.salida else carpeta / "_inventario"
     (sal / "cache").mkdir(parents=True, exist_ok=True)
     archivos = sorted(f for f in carpeta.rglob("*") if f.suffix.lower() in EXT and not f.name.startswith(".") and "_inventario" not in f.parts)
     if not archivos:
-        sys.exit(f"No hay videos en {carpeta}")
+        sys.exit(f"Aucune vidéo dans {carpeta}")
     stems = {}
     modelo = None
     tomas = []
     for k, f in enumerate(archivos):
         stem = f.stem.replace("#", "_")
-        if stem in stems:                      # mismo nombre en subcarpetas distintas
+        if stem in stems:                      # même nom dans des sous-dossiers différents
             stem = f"{f.parent.name}_{stem}"
         stems[stem] = f
         cache = sal / "cache" / f"{stem}.json"
@@ -250,9 +250,9 @@ def main():
             if info["audio"]:
                 if modelo is None:
                     from faster_whisper import WhisperModel
-                    print(f"Cargando Whisper {a.modelo} (la primera vez lo descarga)…", file=sys.stderr)
+                    print(f"Chargement de Whisper {a.modelo} (la première fois le télécharge)…", file=sys.stderr)
                     modelo = WhisperModel(a.modelo, device="cpu", compute_type="int8")
-                print(f"[{k + 1}/{len(archivos)}] transcribiendo {f.name} ({info['dur']:.0f} s)…", file=sys.stderr, flush=True)
+                print(f"[{k + 1}/{len(archivos)}] transcription de {f.name} ({info['dur']:.0f} s)…", file=sys.stderr, flush=True)
                 palabras = transcribir(modelo, audio16k(f))
             datos = {"firma": firma, "info": info, "palabras": palabras}
             cache.write_text(json.dumps(datos, ensure_ascii=False))
@@ -260,7 +260,7 @@ def main():
             datos["movimiento"] = movimiento(f, datos["info"]["dur"])
             cache.write_text(json.dumps(datos, ensure_ascii=False))
         else:
-            print(f"[{k + 1}/{len(archivos)}] {f.name}: ya estaba en caché", file=sys.stderr)
+            print(f"[{k + 1}/{len(archivos)}] {f.name} : déjà en cache", file=sys.stderr)
         tomas.append({"stem": stem, "archivo": f, "info": datos["info"], "palabras": datos["palabras"], "orden": k,
                       "movimiento": datos.get("movimiento", [])})
 
@@ -273,7 +273,7 @@ def main():
             todas.append(fr)
     ngrupos = agrupar(todas)
 
-    # frases.json (lo que usa armar.py)
+    # frases.json (utilisé par armar.py)
     rel = lambda p: str(pathlib.Path(p).resolve())
     (sal / "frases.json").write_text(json.dumps({
         "tomas": {t["stem"]: {"archivo": rel(t["archivo"]), **t["info"]} for t in tomas},
@@ -283,25 +283,25 @@ def main():
         "silencios": {t["stem"]: silencios_de(t) for t in tomas}}, ensure_ascii=False, indent=1))
 
     # inventario.md
-    L = [f"# Inventario de tomas · {carpeta.name}", "",
-         f"{len(tomas)} tomas · {sum(t['info']['dur'] for t in tomas) / 60:.1f} min de material · {len(todas)} frases · {ngrupos} grupos de frases repetidas", "",
-         "Miniaturas: `tomas.jpg`. Ids de frase para `montaje.json`: `\"frases\": [\"A001#3\", \"A001#4\"]`.", "",
-         "| Toma | Dur. | Formato | Voz | Empieza con |", "|---|---|---|---|---|"]
+    L = [f"# Inventaire des prises · {carpeta.name}", "",
+         f"{len(tomas)} prises · {sum(t['info']['dur'] for t in tomas) / 60:.1f} min de matériel · {len(todas)} phrases · {ngrupos} groupes de phrases répétées", "",
+         "Miniatures : `tomas.jpg`. Ids de phrase pour `montaje.json` : `\"frases\": [\"A001#3\", \"A001#4\"]`.", "",
+         "| Prise | Durée | Format | Voix | Commence par |", "|---|---|---|---|---|"]
     for t in tomas:
         i = t["info"]
         voz = sum(w["h"] - w["d"] for w in t["palabras"])
-        ini = " ".join(w["p"] for w in t["palabras"][:10]) or "(sin voz)"
+        ini = " ".join(w["p"] for w in t["palabras"][:10]) or "(sans voix)"
         fmt = f"{i['w']}×{i['h']} {i['fps']:g}fps" + ("" if i["audio"] else " · sin audio")
         L.append(f"| {t['stem']} | {i['dur']:.1f} s | {fmt} | {100 * voz / max(i['dur'], .1):.0f} % | {ini} |")
     for t in tomas:
         L += ["", f"## {t['stem']}  ·  `{t['archivo'].name}`  ·  {t['info']['dur']:.1f} s", ""]
         if not t["frases"]:
-            L.append("_(sin voz: B-roll o toma muda)_")
+            L.append("_(sans voix : B-roll ou prise muette)_")
         sil = {s_["h"]: s_ for s_ in silencios_de(t)}
         t["silencios"] = list(sil.values())
         def linea_sil(s_):
-            return (f"  - {'▲' if s_['accion'] else '·'} silencio {s_['d']:.2f}–{s_['h']:.2f} ({s_['h'] - s_['d']:.1f} s) "
-                    f"{'con movimiento' if s_['accion'] else 'quieto'} [{s_['mov']}]")
+            return (f"  - {'▲' if s_['accion'] else '·'} silence {s_['d']:.2f}–{s_['h']:.2f} ({s_['h'] - s_['d']:.1f} s) "
+                    f"{'avec mouvement' if s_['accion'] else 'immobile'} [{s_['mov']}]")
         for fr in t["frases"]:
             if fr["d"] in sil:
                 L.append(linea_sil(sil.pop(fr["d"])))
@@ -312,10 +312,10 @@ def main():
                 marcas += " ✂"
             pausa = f" ··{fr['pausa_antes']:.1f}s" if fr["pausa_antes"] >= 1.5 else ""
             L.append(f"- `{fr['id']}` {fr['d']:7.2f}–{fr['h']:7.2f}{pausa}{marcas}  {fr['texto']}")
-        for s_ in sil.values():                     # silencios que no preceden a una frase (final de toma o toma muda)
+        for s_ in sil.values():                     # silences qui ne précèdent aucune phrase (fin de prise ou prise muette)
             L.append(linea_sil(s_))
     if ngrupos:
-        L += ["", "## Frases repetidas", "", "★ = recomendada (la última completa). Escúchalas si dudas: a veces la buena es otra.", ""]
+        L += ["", "## Phrases répétées", "", "★ = recommandée (la dernière complète). Écoute-les en cas de doute : parfois la bonne est une autre.", ""]
         por = {}
         for fr in todas:
             if fr.get("grupo"):
@@ -336,7 +336,7 @@ def main():
         for s_ in t["silencios"]:
             if s_["h"] - s_["d"] >= 1.2:
                 fotos_silencio(t, s_, sal / "silencios", fnt)
-    print(f"listo: {sal}/inventario.md · frases.json · tomas.jpg")
+    print(f"prêt : {sal}/inventario.md · frases.json · tomas.jpg")
 
 
 if __name__ == "__main__":
